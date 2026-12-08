@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff6f4">
+<title>Happy Birthday ✨</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#342b3d;--muted:#796d7d;--pink:#f4a9b8;--rose:#e87991;--cream:#fffaf6;--lav:#d9c9f4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:"DM Sans",sans-serif;background:var(--cream);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.34;background-image:radial-gradient(#e7b9c3 1px,transparent 1px);background-size:22px 22px;z-index:-1}
+.hero{min-height:100svh;display:grid;place-items:center;padding:70px 22px;position:relative;isolation:isolate;background:radial-gradient(ellipse at 15% 15%,#ffe4e9 0,transparent 38%),radial-gradient(ellipse at 85% 80%,#e9e1ff 0,transparent 38%),linear-gradient(135deg,#fff8f3,#fff1f4 55%,#f7f1ff)}
+.glow{position:absolute;border-radius:50%;filter:blur(2px);opacity:.65;z-index:-1}.glow.one{width:220px;height:220px;background:#ffd7df;top:9%;left:-80px}.glow.two{width:280px;height:280px;background:#e6d9ff;right:-100px;bottom:5%}
+.hero-inner{max-width:850px;text-align:center;animation:rise .9s ease both}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border:1px solid #f1d7df;border-radius:999px;background:#ffffffa8;color:#9c6274;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+h1{font-family:"Playfair Display",serif;font-size:clamp(3.4rem,9vw,7.2rem);line-height:.99;letter-spacing:-.055em;margin:28px 0 18px;font-weight:600}
+h1 span{display:block;color:var(--rose);font-style:italic}
+.subtitle{font-size:clamp(1rem,2vw,1.2rem);line-height:1.8;color:var(--muted);max-width:590px;margin:0 auto}
+.cake{font-size:clamp(4rem,9vw,6.5rem);margin:28px 0 22px;filter:drop-shadow(0 12px 16px #d68a9b35);animation:bob 3s ease-in-out infinite}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{border:0;border-radius:999px;padding:14px 23px;font:700 .95rem "DM Sans";cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:9px}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 24px #bd829533}
+.primary{background:var(--ink);color:white}.secondary{background:#fff;border:1px solid #eedce2;color:var(--ink)}
+.scroll{position:absolute;bottom:25px;color:#9c8997;font-size:.75rem;letter-spacing:.13em;text-transform:uppercase}
+.section{padding:95px 22px}.wrap{max-width:1050px;margin:auto}
+.section-kicker{text-align:center;color:#c27689;text-transform:uppercase;letter-spacing:.18em;font-size:.75rem;font-weight:700}
+h2{font:600 clamp(2.2rem,5vw,3.6rem) "Playfair Display";text-align:center;letter-spacing:-.035em;margin:12px 0 14px}
+.intro{text-align:center;color:var(--muted);line-height:1.8;max-width:620px;margin:0 auto 44px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:1px solid #f2e5e8;border-radius:24px;padding:27px 24px;box-shadow:0 12px 35px #6c4c5b0b;transition:.25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px #6c4c5b15}
+.card .emoji{font-size:2rem}.card h3{font:600 1.35rem "Playfair Display";margin:16px 0 8px}.card p{color:var(--muted);line-height:1.75;margin:0;font-size:.94rem}
+.note{margin:65px auto 0;max-width:760px;padding:38px 34px;text-align:center;border-radius:28px;background:linear-gradient(135deg,#fff0f2,#f5efff);border:1px solid #f1dfe8}
+.note p{font:500 clamp(1.3rem,3vw,1.8rem)/1.55 "Playfair Display";margin:0}.note small{display:block;margin-top:17px;color:#987d8c;letter-spacing:.12em;text-transform:uppercase;font-size:.7rem}
+.footer{text-align:center;padding:32px 20px 45px;color:#a18e9a;font-size:.82rem}
+#surprise{display:none;margin:28px auto 0;max-width:540px;padding:22px 25px;border-radius:20px;background:#ffffffd9;border:1px solid #f0dce3;color:#725467;line-height:1.8;box-shadow:0 10px 30px #9c6c7b12}
+#surprise.show{display:block;animation:rise .5s ease both}
+.confetti{position:fixed;top:-20px;pointer-events:none;z-index:10;animation:fall linear forwards}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+@media(max-width:760px){.cards{grid-template-columns:1fr}.section{padding:75px 20px}.card{padding:24px}.note{padding:30px 22px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+  <div class="glow one"></div><div class="glow two"></div>
+  <div class="hero-inner">
+    <div class="eyebrow">✦ a little celebration just for you ✦</div>
+    <h1>Happy Birthday<span>My Beautiful Bobby!</span></h1>
+    <p class="subtitle">Today is all about you — your smile, your story, and all the wonderful things still waiting to find you. May this year be your sweetest chapter yet.</p>
+    <div class="cake" aria-label="Birthday cake">🎂</div>
+    <div class="actions">
+      <button class="btn primary" onclick="celebrate()">Make a wish <span>✨</span></button>
+      <a class="btn secondary" href="#wishes">A little birthday love ↓</a>
+    </div>
+    <div id="surprise" role="status">💗 May your days be filled with genuine laughter, kind people, brave dreams, and little moments that make life feel magical. You deserve all the happiness in the world!</div>
+  </div>
+  <div class="scroll">scroll for a little more love ↓</div>
+</section>
+<section class="section" id="wishes">
+ <div class="wrap">
+  <div class="section-kicker">for your new chapter</div>
+  <h2>Wishes for you</h2>
+  <p class="intro">A new year of life means new memories to make, new dreams to chase, and countless reasons to celebrate.</p>
+  <div class="note"><p>“May this next trip around the sun bring you closer to the life you dream about.”</p><small>with love, today and always ♡</small></div>
+ </div>
+</section>
+</main>
+<footer class="footer">Made with ♡ and a little birthday magic</footer>
+<script>
+function celebrate(){
+ const surprise=document.getElementById('surprise');
+ surprise.classList.add('show');
+ const pieces=['🎉','💖','✨','🌸','🎈','⭐'];
+ for(let i=0;i<42;i++){
+  const el=document.createElement('span');el.className='confetti';
+  el.textContent=pieces[Math.floor(Math.random()*pieces.length)];
+  el.style.left=Math.random()*100+'vw';
+  el.style.fontSize=(14+Math.random()*17)+'px';
+  el.style.animationDuration=(2.5+Math.random()*3)+'s';
+  el.style.animationDelay=(Math.random()*.7)+'s';
+  document.body.appendChild(el);setTimeout(()=>el.remove(),6500);
+ }
+}
+</script>
+</body>
+</html>
